@@ -1,0 +1,29 @@
+{
+  "label": "List Agents",
+  "description": "Returns all specialist agents for a business.",
+  "moduleType": "action",
+  "connection": "davoxi",
+  "communication": {
+    "url": "/businesses/{{parameters.business_id}}/agents",
+    "method": "GET",
+    "response": {
+      "output": "{{body}}"
+    }
+  },
+  "parameters": [
+    {
+      "name": "business_id",
+      "type": "select",
+      "label": "Business",
+      "required": true,
+      "options": "rpc://list-businesses"
+    }
+  ],
+  "interface": [
+    { "name": "agent_id", "type": "text", "label": "Agent ID" },
+    { "name": "business_id", "type": "text", "label": "Business ID" },
+    { "name": "description", "type": "text", "label": "Description" },
+    { "name": "enabled", "type": "boolean", "label": "Enabled" },
+    { "name": "created_at", "type": "date", "label": "Created At" }
+  ]
+}

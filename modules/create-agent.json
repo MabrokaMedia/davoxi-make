@@ -1,0 +1,69 @@
+{
+  "label": "Create an Agent",
+  "description": "Creates a new specialist agent for a business. Agents handle specific topics during AI voice calls.",
+  "moduleType": "action",
+  "connection": "davoxi",
+  "communication": {
+    "url": "/businesses/{{parameters.business_id}}/agents",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "description": "{{parameters.description}}",
+      "system_prompt": "{{parameters.system_prompt}}",
+      "trigger_tags": "{{parameters.trigger_tags}}",
+      "enabled": "{{parameters.enabled}}"
+    },
+    "response": {
+      "output": "{{body}}"
+    }
+  },
+  "parameters": [
+    {
+      "name": "business_id",
+      "type": "select",
+      "label": "Business",
+      "required": true,
+      "options": "rpc://list-businesses",
+      "help": "Select the business to add the agent to."
+    },
+    {
+      "name": "description",
+      "type": "text",
+      "label": "Description",
+      "required": true,
+      "help": "Short description (e.g. 'Appointment booking specialist')."
+    },
+    {
+      "name": "system_prompt",
+      "type": "text",
+      "label": "System Prompt",
+      "required": true,
+      "help": "Instructions for the agent during calls."
+    },
+    {
+      "name": "trigger_tags",
+      "type": "array",
+      "label": "Trigger Tags",
+      "required": false,
+      "spec": [{ "type": "text", "label": "Tag" }],
+      "help": "Tags that trigger this agent (e.g. booking, appointment)."
+    },
+    {
+      "name": "enabled",
+      "type": "boolean",
+      "label": "Enabled",
+      "required": false,
+      "default": true,
+      "help": "Whether the agent is active."
+    }
+  ],
+  "interface": [
+    { "name": "agent_id", "type": "text", "label": "Agent ID" },
+    { "name": "business_id", "type": "text", "label": "Business ID" },
+    { "name": "description", "type": "text", "label": "Description" },
+    { "name": "enabled", "type": "boolean", "label": "Enabled" },
+    { "name": "created_at", "type": "date", "label": "Created At" }
+  ]
+}

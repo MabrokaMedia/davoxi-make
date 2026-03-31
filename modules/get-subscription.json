@@ -1,0 +1,21 @@
+{
+  "label": "Get Subscription",
+  "description": "Retrieves the current subscription plan and billing status.",
+  "moduleType": "action",
+  "connection": "davoxi",
+  "communication": {
+    "url": "/billing/subscription",
+    "method": "GET",
+    "response": {
+      "output": "{{body}}"
+    }
+  },
+  "parameters": [],
+  "interface": [
+    { "name": "plan", "type": "text", "label": "Plan" },
+    { "name": "status", "type": "text", "label": "Status" },
+    { "name": "current_period_start", "type": "date", "label": "Period Start" },
+    { "name": "current_period_end", "type": "date", "label": "Period End" },
+    { "name": "cancel_at_period_end", "type": "boolean", "label": "Canceling" }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "label": "Create a Business",
+  "description": "Creates a new business in Davoxi with optional voice and AI configuration.",
+  "moduleType": "action",
+  "connection": "davoxi",
+  "communication": {
+    "url": "/businesses",
+    "method": "POST",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "name": "{{parameters.name}}",
+      "phone_numbers": "{{parameters.phone_numbers}}",
+      "voice_config": {
+        "voice": "{{parameters.voice}}",
+        "language": "{{parameters.language}}",
+        "personality_prompt": "{{parameters.personality_prompt}}"
+      },
+      "master_config": {
+        "temperature": "{{parameters.temperature}}"
+      }
+    },
+    "response": {
+      "output": "{{body}}"
+    }
+  },
+  "parameters": [
+    {
+      "name": "name",
+      "type": "text",
+      "label": "Business Name",
+      "required": true,
+      "help": "The name of the business."
+    },
+    {
+      "name": "phone_numbers",
+      "type": "array",
+      "label": "Phone Numbers",
+      "required": false,
+      "spec": [{ "type": "text", "label": "Phone Number" }],
+      "help": "Phone numbers for the business (e.g. +15551234567)."
+    },
+    {
+      "name": "voice",
+      "type": "text",
+      "label": "Voice",
+      "required": false,
+      "help": "Voice model (e.g. alloy, echo, shimmer)."
+    },
+    {
+      "name": "language",
+      "type": "text",
+      "label": "Language",
+      "required": false,
+      "help": "Language code (e.g. en, fr, es)."
+    },
+    {
+      "name": "personality_prompt",
+      "type": "text",
+      "label": "Personality Prompt",
+      "required": false,
+      "help": "Instructions for the AI voice agent's personality."
+    },
+    {
+      "name": "temperature",
+      "type": "number",
+      "label": "Temperature",
+      "required": false,
+      "help": "AI temperature (0-2). Lower = more deterministic."
+    }
+  ],
+  "interface": [
+    { "name": "business_id", "type": "text", "label": "Business ID" },
+    { "name": "name", "type": "text", "label": "Name" },
+    { "name": "created_at", "type": "date", "label": "Created At" }
+  ]
+}

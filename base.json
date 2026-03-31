@@ -1,0 +1,16 @@
+{
+  "baseUrl": "https://api.davoxi.com",
+  "headers": {
+    "Authorization": "Bearer {{connection.apiKey}}",
+    "Accept": "application/json"
+  },
+  "response": {
+    "error": {
+      "message": "{{body.message}}",
+      "type": "RuntimeError"
+    }
+  },
+  "log": {
+    "sanitize": ["request.headers.Authorization"]
+  }
+}

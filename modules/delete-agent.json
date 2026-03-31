@@ -1,0 +1,34 @@
+{
+  "label": "Delete an Agent",
+  "description": "Permanently deletes a specialist agent from a business.",
+  "moduleType": "action",
+  "connection": "davoxi",
+  "communication": {
+    "url": "/businesses/{{parameters.business_id}}/agents/{{parameters.agent_id}}",
+    "method": "DELETE",
+    "response": {
+      "output": {
+        "success": true
+      }
+    }
+  },
+  "parameters": [
+    {
+      "name": "business_id",
+      "type": "select",
+      "label": "Business",
+      "required": true,
+      "options": "rpc://list-businesses"
+    },
+    {
+      "name": "agent_id",
+      "type": "text",
+      "label": "Agent ID",
+      "required": true,
+      "help": "The ID of the agent to delete."
+    }
+  ],
+  "interface": [
+    { "name": "success", "type": "boolean", "label": "Success" }
+  ]
+}

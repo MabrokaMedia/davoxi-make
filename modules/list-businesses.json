@@ -1,0 +1,22 @@
+{
+  "label": "List Businesses",
+  "description": "Returns all businesses in your Davoxi account.",
+  "moduleType": "action",
+  "connection": "davoxi",
+  "communication": {
+    "url": "/businesses",
+    "method": "GET",
+    "response": {
+      "output": "{{body}}"
+    }
+  },
+  "parameters": [],
+  "expect": [],
+  "interface": [
+    { "name": "business_id", "type": "text", "label": "Business ID" },
+    { "name": "name", "type": "text", "label": "Name" },
+    { "name": "phone_numbers", "type": "array", "label": "Phone Numbers", "spec": [{ "type": "text" }] },
+    { "name": "created_at", "type": "date", "label": "Created At" },
+    { "name": "updated_at", "type": "date", "label": "Updated At" }
+  ]
+}

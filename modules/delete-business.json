@@ -1,0 +1,28 @@
+{
+  "label": "Delete a Business",
+  "description": "Permanently deletes a business and all its agents.",
+  "moduleType": "action",
+  "connection": "davoxi",
+  "communication": {
+    "url": "/businesses/{{parameters.business_id}}",
+    "method": "DELETE",
+    "response": {
+      "output": {
+        "success": true
+      }
+    }
+  },
+  "parameters": [
+    {
+      "name": "business_id",
+      "type": "select",
+      "label": "Business",
+      "required": true,
+      "options": "rpc://list-businesses",
+      "help": "Select the business to delete."
+    }
+  ],
+  "interface": [
+    { "name": "success", "type": "boolean", "label": "Success" }
+  ]
+}
